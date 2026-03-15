@@ -1,9 +1,25 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  template: '<div class="page">Registro de Log & Admin en construccion.</div>',
-  styles: ['.page { font-family: Poppins, sans-serif; padding: 2rem; font-size: 1.1rem; }'],
+  imports: [CommonModule, MatIcon],
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.css'],
 })
-export class RegisterComponent {}
+export class RegisterComponent {
+  showPassword = false;
+
+  constructor(private readonly router: Router) {}
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  goToLogin(): void {
+    this.router.navigate(['/login']);
+  }
+}
